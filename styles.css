@@ -1,0 +1,1135 @@
+/* ==========================================================================
+   Panasonic KAIROS — Dark Minimalist 16:9 Presentation (High-Contrast Graphite)
+   Palette: Deep Graphite (#18181B) + Elevated Slate (#232329) + Red Accent (#F2294B)
+   Typography: Anuphan (Straight, Non-Curved Thai) + JetBrains Mono -> Anuphan fallback
+   Geometry: Strict Sharp Edges (border-radius: 0), Zero Neon / Zero Glow
+   ========================================================================== */
+
+:root {
+  --bg-black: #18181b;
+  --bg-surface: #232329;
+  --bg-surface-2: #2c2c34;
+  --bg-inset: #1a1a20;
+  --border-hairline: #3b3b45;
+  --border-strong: #585866;
+
+  --text-primary: #ffffff;
+  --text-secondary: #dcdce2;
+  --text-muted: #a6a6b2;
+
+  --accent-red: #f2294b;
+  --accent-red-dim: rgba(242, 41, 75, 0.16);
+  --accent-red-line: rgba(242, 41, 75, 0.65);
+
+  --font-thai: 'Anuphan', system-ui, -apple-system, sans-serif;
+  /* Thai glyphs inside mono labels fall back directly to Anuphan (never ui-monospace) */
+  --font-mono: 'JetBrains Mono', 'Anuphan', sans-serif;
+
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-black);
+  color: var(--text-primary);
+  font-family: var(--font-thai);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Subtle Minimalist Grid Loop Canvas (Zero Neon) */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Fullscreen 16:9 Stage Container */
+#viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
+
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  min-width: var(--stage-w);
+  min-height: var(--stage-h);
+  flex: none;
+  transform-origin: center center;
+  overflow: hidden;
+  background: rgba(24, 24, 27, 0.94);
+  border: 1px solid #303038;
+}
+
+/* Slides Track & Clean Minimalist Transitions */
+.slides-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 68px 92px 84px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(36px, 0, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.5s;
+  pointer-events: none;
+}
+
+.slide.prev-out {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+/* Subtle Staggered Entrance */
+.slide .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide.active .reveal.d1 { transition-delay: 0.06s; }
+.slide.active .reveal.d2 { transition-delay: 0.13s; }
+.slide.active .reveal.d3 { transition-delay: 0.20s; }
+.slide.active .reveal.d4 { transition-delay: 0.27s; }
+.slide.active .reveal.d5 { transition-delay: 0.34s; }
+
+/* Slide Top Header */
+.slide-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-red);
+  margin-bottom: 10px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 3px;
+  background: var(--accent-red);
+}
+
+.slide-title {
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.slide-title .red {
+  color: var(--accent-red);
+}
+
+.header-meta {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 6px;
+}
+
+/* ==========================================================================
+   SLIDE 1: COVER (REAL OFFICIAL PANASONIC KAIROS HARDWARE IN FULL COLOR)
+   ========================================================================== */
+.cover-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.cover-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.cover-kicker .rec-sq {
+  width: 10px;
+  height: 10px;
+  background: var(--accent-red);
+}
+
+.cover-brand {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 10px;
+}
+
+.cover-title {
+  font-size: 118px;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin-bottom: 26px;
+}
+
+.cover-rule {
+  width: 84px;
+  height: 4px;
+  background: var(--accent-red);
+  margin-bottom: 26px;
+}
+
+.cover-tagline {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+.cover-tagline span {
+  color: var(--accent-red);
+}
+
+.cover-lead {
+  font-size: 23px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  max-width: 780px;
+  margin-bottom: 40px;
+}
+
+.cover-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 40px;
+}
+
+.cover-spec-item {
+  padding: 18px 20px 18px 0;
+}
+
+.cover-spec-item + .cover-spec-item {
+  padding-left: 24px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.cover-spec-item .lbl {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cover-spec-item .val {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.presenter-line {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 19px;
+  color: var(--text-secondary);
+}
+
+.presenter-line strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.editable-field {
+  outline: none;
+  cursor: text;
+  user-select: text;
+}
+.editable-field:focus {
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--accent-red);
+}
+
+/* Official Panasonic Hardware Showcase (Full Color, Zero AI) */
+.hardware-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.hw-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-red);
+  display: flex;
+  flex-direction: column;
+}
+
+.hw-card.secondary {
+  border-top-color: var(--border-strong);
+}
+
+.hw-img-stage {
+  background: #ffffff;
+  padding: 20px 26px;
+  height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hw-card.secondary .hw-img-stage {
+  height: 235px;
+}
+
+.hw-img-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.hw-caption {
+  padding: 14px 20px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.hw-caption .name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hw-caption .model {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-red);
+}
+
+/* ==========================================================================
+   SLIDE 2: FPGA WORKFLOW VS KAIROS WORKFLOW
+   ========================================================================== */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin-bottom: 28px;
+}
+
+.compare-col {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.compare-col.new {
+  border-color: var(--border-strong);
+  border-top: 3px solid var(--accent-red);
+}
+
+.compare-col.old {
+  border-top: 3px solid #6b6b78;
+}
+
+.compare-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.compare-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.compare-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.compare-col.new .compare-tag {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.wf-diagram {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+  padding: 14px 16px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+}
+
+.wf-diagram svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wf-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wf-points li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 14px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.wf-points li strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.wf-marker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #8c8c9a;
+}
+
+.compare-col.new .wf-marker {
+  color: var(--accent-red);
+}
+
+/* Visual Capacity Strip (Static, Presentation-Readable) */
+.capacity-strip {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.cap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cap-title {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cap-sub {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.cap-rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.cap-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.cap-row-head .label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cap-row-head .stat {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.cap-row-head .stat.red {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.fpga-blocks {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.fpga-b {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #4e4e5c;
+  background: #2c2c34;
+  color: var(--text-primary);
+}
+
+.fpga-b.blocked {
+  border: 1px dashed var(--accent-red-line);
+  background: var(--accent-red-dim);
+  color: var(--accent-red);
+}
+
+.gpu-track {
+  height: 36px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gpu-fill {
+  height: 100%;
+  width: 64%;
+  background: var(--accent-red);
+}
+
+.gpu-track-labels {
+  position: absolute;
+  inset: 0;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SLIDE 3: CORE TECHNOLOGIES (3 PILLARS + CLEAN PIPELINE)
+   ========================================================================== */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 30px;
+}
+
+.tech-col {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--accent-red);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tech-index {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent-red);
+  line-height: 1;
+}
+
+.tech-col h3 {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.tech-desc {
+  font-size: 20px;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+.tech-workflow-effect {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 19px;
+  line-height: 1.52;
+  color: var(--text-primary);
+}
+
+.tech-workflow-effect span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-red);
+  margin-bottom: 6px;
+}
+
+.pipeline-box {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 22px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pipeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.pipeline-head h4 {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pipeline-head span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+}
+
+.pipeline-svg {
+  width: 100%;
+  height: 176px;
+}
+
+.flow-line {
+  stroke-dasharray: 8 8;
+  animation: flowMove 2.2s linear infinite;
+}
+
+@keyframes flowMove {
+  to { stroke-dashoffset: -32; }
+}
+
+/* ==========================================================================
+   SLIDE 4: CREATIVITY — LAYER WORKFLOW & MULTI-CANVAS
+   ========================================================================== */
+.creative-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 36px;
+}
+
+.creative-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.creative-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 14px;
+}
+
+.creative-box-head h3 {
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.creative-box-head span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+  text-transform: uppercase;
+}
+
+.creative-copy {
+  font-size: 21px;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+.creative-copy strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.layer-item {
+  display: grid;
+  grid-template-columns: 82px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid #6b6b78;
+}
+
+.layer-item.featured {
+  border-color: var(--border-strong);
+  border-left: 3px solid var(--accent-red);
+}
+
+.layer-id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-red);
+  letter-spacing: 0.08em;
+}
+
+.layer-title {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.layer-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.canvas-blueprint {
+  flex: 1;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1.5fr 0.5fr;
+  grid-template-rows: 1fr 0.58fr;
+  gap: 16px;
+}
+
+.bp-screen {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-2);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bp-screen.primary {
+  border-color: var(--accent-red);
+}
+
+.bp-169 { grid-column: 1; grid-row: 1; }
+.bp-916 { grid-column: 2; grid-row: 1 / span 2; }
+.bp-329 { grid-column: 1; grid-row: 2; }
+
+.bp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.bp-ratio {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+}
+
+.bp-live {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-red);
+  letter-spacing: 0.08em;
+}
+
+.bp-center {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.42;
+}
+
+.bp-center strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.bp-bar {
+  height: 6px;
+  background: #3d3d48;
+  width: 100%;
+  position: relative;
+}
+
+.bp-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: var(--accent-red);
+}
+
+.canvas-foot {
+  font-size: 19px;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent-red);
+  padding-left: 16px;
+  line-height: 1.5;
+}
+
+.canvas-foot strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   SLIDE 5: SUMMARY & OFFICIAL REFERENCES
+   ========================================================================== */
+.summary-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 34px;
+}
+
+.sum-col {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--accent-red);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sum-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-red);
+}
+
+.sum-col h3 {
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sum-col p {
+  font-size: 20px;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.sum-col p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.refs-section {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.refs-title {
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.refs-title span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.refs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.ref-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-red);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ref-link:hover {
+  border-color: var(--accent-red);
+  background: var(--bg-surface-2);
+}
+
+.ref-org {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+  text-transform: uppercase;
+}
+
+.ref-name {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.38;
+}
+
+.ref-url {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.refs-note {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MINIMALIST FULLSCREEN PROGRESS & COUNTER
+   ========================================================================== */
+.minimal-footer {
+  position: absolute;
+  left: 92px;
+  right: 92px;
+  bottom: 26px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.footer-brand {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.footer-counter {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.footer-counter .cur {
+  color: var(--accent-red);
+}
+
+.progress-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #2f2f38;
+  z-index: 35;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 20%;
+  background: var(--accent-red);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   PRINT / PDF EXPORT (16:9 LANDSCAPE)
+   ========================================================================== */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    overflow: visible !important;
+    height: auto !important;
+    background: #18181b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #bg-canvas, .progress-rail, .minimal-footer {
+    display: none !important;
+  }
+
+  #viewport {
+    position: static !important;
+  }
+
+  #stage {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 1920px !important;
+    height: auto !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .slide {
+    position: relative !important;
+    width: 1920px !important;
+    height: 1080px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    page-break-after: always;
+    break-after: page;
+    background: #18181b !important;
+  }
+
+  .slide .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

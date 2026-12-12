@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panasonic KAIROS — Software-Defined Live Video Workflow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Subtle Minimalist Grid Loop -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <div id="viewport">
+      <main id="stage" role="region" aria-label="Panasonic KAIROS Presentation">
+        <div class="slides-track">
+          <!-- ============================================================
+             SLIDE 1: COVER (REAL OFFICIAL PANASONIC KAIROS HARDWARE)
+             ============================================================ -->
+          <section class="slide active">
+            <div class="cover-grid">
+              <div class="cover-left">
+                <div class="cover-kicker reveal d1">
+                  <span class="rec-sq"></span>
+                  INNOVATION &amp; CREATIVE TECHNOLOGY
+                </div>
+
+                <div class="cover-brand reveal d2">
+                  PANASONIC IT/IP PLATFORM
+                </div>
+                <h1 class="cover-title reveal d2">KAIROS</h1>
+                <div class="cover-rule reveal d2"></div>
+
+                <p class="cover-tagline reveal d3">
+                  เปลี่ยนโฉม Live Video Switcher จาก <span>FPGA</span> สู่
+                  <span>CPU + GPU (Software-Defined)</span>
+                </p>
+
+                <p class="cover-lead reveal d3">
+                  ปลดล็อกข้อจำกัดฮาร์ดแวร์และ M/E แบบเดิม
+                  ให้สร้างสรรค์การถ่ายทอดสดได้อย่างหลากหลาย ง่ายขึ้น
+                  และทำได้มากขึ้นในเครื่องเดียว
+                </p>
+
+                <div class="cover-specs reveal d4">
+                  <div class="cover-spec-item">
+                    <div class="lbl">ARCHITECTURE</div>
+                    <div class="val">CPU + GPU Core</div>
+                  </div>
+                  <div class="cover-spec-item">
+                    <div class="lbl">WORKFLOW</div>
+                    <div class="val">Layer &amp; Canvas</div>
+                  </div>
+                  <div class="cover-spec-item">
+                    <div class="lbl">LATENCY</div>
+                    <div class="val">Min. 1 Frame</div>
+                  </div>
+                </div>
+
+                <div class="presenter-line reveal d5">
+                  <div>
+                    <strong>ผู้จัดทำ</strong>
+                    <span
+                      class="editable-field"
+                      contenteditable="true"
+                      data-storage-key="presenter-name"
+                      >นายณภัทร ศิริประภา • 168414770004</span
+                    >
+                  </div>
+                  <div>
+                    <strong>รายวิชา</strong>
+                    <span
+                      class="editable-field"
+                      contenteditable="true"
+                      data-storage-key="presenter-course"
+                      >เทคโนโลยีและนวัตกรรม</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="hardware-stack reveal d3">
+                <figure class="hw-card">
+                  <div class="hw-img-stage">
+                    <img
+                      src="assets/kairos-control.webp"
+                      alt="Panasonic KAIROS Control Panel AT-KC10C1 (Official)"
+                    />
+                  </div>
+                  <figcaption class="hw-caption">
+                    <span class="name">KAIROS Control Panel</span>
+                    <span class="model">AT-KC10C1</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="hw-card secondary">
+                  <div class="hw-img-stage">
+                    <img
+                      src="assets/kairos-kc200.jpg"
+                      alt="Panasonic KAIROS Core 200 Main Frame AT-KC200 (Official)"
+                    />
+                  </div>
+                  <figcaption class="hw-caption">
+                    <span class="name"
+                      >KAIROS Core 200 Main Frame (CPU + GPU)</span
+                    >
+                    <span class="model">AT-KC200</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+             SLIDE 2: FPGA WORKFLOW VS KAIROS WORKFLOW
+             ============================================================ -->
+          <section class="slide">
+            <div class="slide-header reveal d1">
+              <div>
+                <div class="eyebrow">01 / ความใหม่ &amp; ปัญหาที่ช่วยแก้ไข</div>
+                <h2 class="slide-title">
+                  เทียบ Workflow: <span class="red">FPGA เดิม</span> vs.
+                  <span class="red">KAIROS</span>
+                </h2>
+              </div>
+              <div class="header-meta">WORKFLOW TRANSFORMATION</div>
+            </div>
+
+            <div class="compare-grid">
+              <!-- OLD FPGA -->
+              <article class="compare-col old reveal d2">
+                <div class="compare-head">
+                  <h3 class="compare-title">Workflow เดิม (FPGA Switcher)</h3>
+                  <span class="compare-tag">FIXED HARDWARE</span>
+                </div>
+
+                <div class="wf-diagram">
+                  <svg
+                    viewBox="0 0 780 96"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      x="6"
+                      y="20"
+                      width="118"
+                      height="56"
+                      fill="#232329"
+                      stroke="#6b6b78"
+                    />
+                    <text
+                      x="65"
+                      y="45"
+                      fill="#f4f4f6"
+                      font-size="13"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="600"
+                    >
+                      CAMERAS
+                    </text>
+                    <text
+                      x="65"
+                      y="63"
+                      fill="#a6a6b2"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      SDI Only
+                    </text>
+
+                    <path
+                      d="M124 48 H164"
+                      stroke="#858594"
+                      stroke-width="2"
+                      stroke-dasharray="4 4"
+                    />
+                    <polygon points="164,43 174,48 164,53" fill="#858594" />
+
+                    <rect
+                      x="176"
+                      y="14"
+                      width="218"
+                      height="68"
+                      fill="#282830"
+                      stroke="#858594"
+                      stroke-width="1.5"
+                    />
+                    <text
+                      x="285"
+                      y="35"
+                      fill="#dcdce2"
+                      font-size="11.5"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="700"
+                    >
+                      FPGA SWITCHER (LOCKED)
+                    </text>
+                    <rect
+                      x="192"
+                      y="46"
+                      width="88"
+                      height="24"
+                      fill="#1b1b21"
+                      stroke="#6b6b78"
+                    />
+                    <text
+                      x="236"
+                      y="62"
+                      fill="#f4f4f6"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      M/E 1 • 2K
+                    </text>
+                    <rect
+                      x="290"
+                      y="46"
+                      width="88"
+                      height="24"
+                      fill="#1b1b21"
+                      stroke="#6b6b78"
+                    />
+                    <text
+                      x="334"
+                      y="62"
+                      fill="#f4f4f6"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      M/E 2 • 2K
+                    </text>
+
+                    <path
+                      d="M394 48 H428"
+                      stroke="#858594"
+                      stroke-width="2"
+                      stroke-dasharray="4 4"
+                    />
+                    <polygon points="428,43 438,48 428,53" fill="#858594" />
+
+                    <rect
+                      x="440"
+                      y="12"
+                      width="142"
+                      height="32"
+                      fill="#232329"
+                      stroke="#6b6b78"
+                    />
+                    <text
+                      x="511"
+                      y="32"
+                      fill="#dcdce2"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      Converter Box
+                    </text>
+                    <rect
+                      x="440"
+                      y="52"
+                      width="142"
+                      height="32"
+                      fill="#232329"
+                      stroke="#6b6b78"
+                    />
+                    <text
+                      x="511"
+                      y="72"
+                      fill="#dcdce2"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      LED Processor
+                    </text>
+
+                    <path
+                      d="M582 28 H620 M582 68 H620"
+                      stroke="#858594"
+                      stroke-width="2"
+                      stroke-dasharray="4 4"
+                    />
+                    <polygon points="620,23 630,28 620,33" fill="#858594" />
+                    <polygon points="620,63 630,68 620,73" fill="#858594" />
+
+                    <rect
+                      x="632"
+                      y="20"
+                      width="140"
+                      height="56"
+                      fill="#232329"
+                      stroke="#6b6b78"
+                    />
+                    <text
+                      x="702"
+                      y="45"
+                      fill="#f4f4f6"
+                      font-size="13"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="600"
+                    >
+                      16:9 ONLY
+                    </text>
+                    <text
+                      x="702"
+                      y="63"
+                      fill="#b4b4c0"
+                      font-size="12"
+                      font-family="Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      แยกเครื่องคุมจอ
+                    </text>
+                  </svg>
+                </div>
+
+                <ul class="wf-points">
+                  <li>
+                    <span class="wf-marker">&minus;</span>
+                    <div>
+                      <strong>ติดเพดาน M/E และ Keyers:</strong> วงจร FPGA ตายตัว
+                      อยากเพิ่มเลเยอร์ซ้อนภาพต้องเปลี่ยนเครื่องรุ่นใหญ่ขึ้น
+                    </div>
+                  </li>
+                  <li>
+                    <span class="wf-marker">&minus;</span>
+                    <div>
+                      <strong>ล็อกอัตราส่วน 16:9:</strong> ทำจอ LED
+                      กว้างพิเศษหรือไลฟ์แนวตั้งพร้อมกันไม่ได้ ต้องพึ่ง Media
+                      Server แยก
+                    </div>
+                  </li>
+                  <li>
+                    <span class="wf-marker">&minus;</span>
+                    <div>
+                      <strong>สายและกล่องเสริมเยอะ:</strong> เดินสาย SDI แยกเส้น
+                      + กล่องแปลงสัญญาณจำนวนมาก เพิ่มจุดเสี่ยงหน้างาน
+                    </div>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- NEW KAIROS -->
+              <article class="compare-col new reveal d3">
+                <div class="compare-head">
+                  <h3 class="compare-title">
+                    Workflow ใหม่ (Panasonic KAIROS)
+                  </h3>
+                  <span class="compare-tag">CPU + GPU CORE</span>
+                </div>
+
+                <div class="wf-diagram">
+                  <svg
+                    viewBox="0 0 780 96"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      x="6"
+                      y="14"
+                      width="148"
+                      height="68"
+                      fill="#232329"
+                      stroke="#757584"
+                    />
+                    <text
+                      x="80"
+                      y="39"
+                      fill="#ffffff"
+                      font-size="12"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="700"
+                    >
+                      HYBRID INPUTS
+                    </text>
+                    <text
+                      x="80"
+                      y="59"
+                      fill="#dcdce2"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      SDI • ST 2110 • NDI
+                    </text>
+
+                    <path
+                      d="M154 48 H210"
+                      stroke="#f2294b"
+                      stroke-width="2.5"
+                      class="flow-line"
+                    />
+                    <polygon points="210,43 220,48 210,53" fill="#f2294b" />
+
+                    <rect
+                      x="222"
+                      y="10"
+                      width="318"
+                      height="76"
+                      fill="#2a2a33"
+                      stroke="#f2294b"
+                      stroke-width="2"
+                    />
+                    <text
+                      x="381"
+                      y="36"
+                      fill="#ffffff"
+                      font-size="14"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="700"
+                    >
+                      KAIROS CORE (CPU + GPU)
+                    </text>
+                    <text
+                      x="381"
+                      y="56"
+                      fill="#e4e4ea"
+                      font-size="11.5"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                    >
+                      Unlimited Layers • Multi-Canvas
+                    </text>
+                    <text
+                      x="381"
+                      y="73"
+                      fill="#f2294b"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="700"
+                    >
+                      1-FRAME UNCOMPRESSED
+                    </text>
+
+                    <path
+                      d="M540 48 H596"
+                      stroke="#f2294b"
+                      stroke-width="2.5"
+                      class="flow-line"
+                    />
+                    <polygon points="596,43 606,48 596,53" fill="#f2294b" />
+
+                    <rect
+                      x="608"
+                      y="14"
+                      width="164"
+                      height="68"
+                      fill="#232329"
+                      stroke="#f2294b"
+                    />
+                    <text
+                      x="690"
+                      y="39"
+                      fill="#ffffff"
+                      font-size="12"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="700"
+                    >
+                      ALL OUTPUTS
+                    </text>
+                    <text
+                      x="690"
+                      y="59"
+                      fill="#f2294b"
+                      font-size="11"
+                      font-family="JetBrains Mono, Anuphan, sans-serif"
+                      text-anchor="middle"
+                      font-weight="600"
+                    >
+                      16:9 • 32:9 • 9:16
+                    </text>
+                  </svg>
+                </div>
+
+                <ul class="wf-points">
+                  <li>
+                    <span class="wf-marker">+</span>
+                    <div>
+                      <strong>ปลดล็อกข้อจำกัด M/E &amp; Keyers:</strong> ใช้พลัง
+                      CPU+GPU จัดสรรเลเยอร์อิสระ คุมผ่าน
+                      <strong>Real-time GPU Meter</strong>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="wf-marker">+</span>
+                    <div>
+                      <strong>อิสระทุกสัดส่วนภาพ:</strong> ส่งออกทั้งจอทีวี
+                      16:9, จอ LED 32:9 และไลฟ์แนวตั้ง 9:16
+                      พร้อมกันในเครื่องเดียว
+                    </div>
+                  </li>
+                  <li>
+                    <span class="wf-marker">+</span>
+                    <div>
+                      <strong>ความเร็วระดับ Broadcast (1 Frame):</strong>
+                      ยืดหยุ่นแบบซอฟต์แวร์ IT แต่คงความหน่วงต่ำสุด 1 เฟรม
+                    </div>
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- STATIC VISUAL COMPARISON BAR -->
+            <div class="capacity-strip reveal d4">
+              <div class="cap-header">
+                <div class="cap-title">
+                  ภาพจำลองความต่างเมื่อหน้างานต้องการซ้อนภาพ 6 Layers พร้อมกัน
+                </div>
+                <div class="cap-sub">
+                  HARDWARE LIMIT VS. DYNAMIC GPU ALLOCATION
+                </div>
+              </div>
+
+              <div class="cap-rows">
+                <div>
+                  <div class="cap-row-head">
+                    <span class="label"
+                      >FPGA Switcher เดิม (ล็อก 2 M/E • สูงสุด 4 Keyers)</span
+                    >
+                    <span class="stat red"
+                      >LIMIT REACHED — ขาดอีก 2 KEYERS</span
+                    >
+                  </div>
+                  <div class="fpga-blocks">
+                    <div class="fpga-b">M/E1 K1</div>
+                    <div class="fpga-b">M/E1 K2</div>
+                    <div class="fpga-b">M/E2 K1</div>
+                    <div class="fpga-b">M/E2 K2</div>
+                    <div class="fpga-b blocked">BLOCKED</div>
+                    <div class="fpga-b blocked">BLOCKED</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="cap-row-head">
+                    <span class="label"
+                      >Panasonic KAIROS (CPU + GPU Dynamic)</span
+                    >
+                    <span class="stat">6 LAYERS ACTIVE • 1-FRAME LATENCY</span>
+                  </div>
+                  <div class="gpu-track">
+                    <div class="gpu-fill"></div>
+                    <div class="gpu-track-labels">
+                      <span>6+ LAYERS UNRESTRICTED (NO M/E CAP)</span>
+                      <span>GPU LOAD 48%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+             SLIDE 3: CORE TECHNOLOGIES BEHIND THE WORKFLOW SHIFT
+             ============================================================ -->
+          <section class="slide">
+            <div class="slide-header reveal d1">
+              <div>
+                <div class="eyebrow">02 / เทคโนโลยีที่ใช้</div>
+                <h2 class="slide-title">
+                  3 เทคโนโลยีหลักที่เปลี่ยน
+                  <span class="red">Workflow ถ่ายทอดสด</span>
+                </h2>
+              </div>
+              <div class="header-meta">IT/IP SOFTWARE ARCHITECTURE</div>
+            </div>
+
+            <div class="tech-grid">
+              <article class="tech-col reveal d2">
+                <div class="tech-index">01</div>
+                <h3>CPU + GPU Software-Defined</h3>
+                <p class="tech-desc">
+                  ใช้สถาปัตยกรรมซอฟต์แวร์เปิดบน CPU และ GPU
+                  ประสิทธิภาพสูงแทนวงจร FPGA ตายตัว ประมวลผลวิดีโอ Uncompressed
+                  แบบเรียลไทม์
+                </p>
+                <div class="tech-workflow-effect">
+                  <span>ผลต่อ Workflow</span>
+                  อัปเกรดความสามารถผ่านซอฟต์แวร์ได้ และใช้พลัง GPU
+                  ตามหน้างานจริงโดยไม่ติดกรอบ M/E
+                </div>
+              </article>
+
+              <article class="tech-col reveal d3">
+                <div class="tech-index">02</div>
+                <h3>IT/IP Native (ST 2110) &amp; Hybrid I/O</h3>
+                <p class="tech-desc">
+                  รองรับมาตรฐาน IP Broadcast (<strong>SMPTE ST 2110</strong>
+                  และระบบสำรอง <strong>ST 2022-7</strong>) ควบคู่สัญญาณ SDI,
+                  HDMI, NDI และ SRT
+                </p>
+                <div class="tech-workflow-effect">
+                  <span>ผลต่อ Workflow</span>
+                  รับ-ส่งสัญญาณข้ามมาตรฐานพร้อมกันในเครื่องเดียว ลดกล่อง
+                  Converter และสายเคเบิลมหาศาล
+                </div>
+              </article>
+
+              <article class="tech-col reveal d4">
+                <div class="tech-index">03</div>
+                <h3>KAIROS Creator &amp; Open API</h3>
+                <p class="tech-desc">
+                  คุมระบบผ่านซอฟต์แวร์ GUI (<strong>KAIROS Creator</strong>)
+                  หรือแผงควบคุมผ่านเครือข่าย IP พร้อมเปิดเชื่อม NMOS, REST API
+                  และ TSL 5.0
+                </p>
+                <div class="tech-workflow-effect">
+                  <span>ผลต่อ Workflow</span>
+                  ทำงาน Remote Production ข้ามสถานที่ได้ และเชื่อมต่อกราฟิก
+                  HTML5 / Automation ได้ทันที
+                </div>
+              </article>
+            </div>
+
+            <!-- CLEAN ARCHITECTURAL SIGNAL PIPELINE -->
+            <div class="pipeline-box reveal d5">
+              <div class="pipeline-head">
+                <h4>
+                  สถาปัตยกรรมรวมสัญญาณทุกมาตรฐานในเครื่องเดียว (Hybrid Signal
+                  Flow)
+                </h4>
+                <span>ST 2022-7 REDUNDANCY READY</span>
+              </div>
+
+              <svg
+                class="pipeline-svg"
+                viewBox="0 0 1660 176"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Inputs -->
+                <rect
+                  x="4"
+                  y="6"
+                  width="270"
+                  height="36"
+                  fill="#1b1b21"
+                  stroke="#f2294b"
+                />
+                <text
+                  x="139"
+                  y="29"
+                  fill="#ffffff"
+                  font-size="14"
+                  font-family="JetBrains Mono, Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="600"
+                >
+                  SMPTE ST 2110 (IP)
+                </text>
+
+                <rect
+                  x="4"
+                  y="48"
+                  width="270"
+                  height="36"
+                  fill="#1b1b21"
+                  stroke="#6b6b78"
+                />
+                <text
+                  x="139"
+                  y="71"
+                  fill="#e4e4ea"
+                  font-size="14"
+                  font-family="JetBrains Mono, Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="500"
+                >
+                  12G-SDI / HDMI
+                </text>
+
+                <rect
+                  x="4"
+                  y="90"
+                  width="270"
+                  height="36"
+                  fill="#1b1b21"
+                  stroke="#6b6b78"
+                />
+                <text
+                  x="139"
+                  y="113"
+                  fill="#e4e4ea"
+                  font-size="14"
+                  font-family="JetBrains Mono, Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="500"
+                >
+                  NDI (LAN / Graphics)
+                </text>
+
+                <rect
+                  x="4"
+                  y="132"
+                  width="270"
+                  height="36"
+                  fill="#1b1b21"
+                  stroke="#6b6b78"
+                />
+                <text
+                  x="139"
+                  y="155"
+                  fill="#e4e4ea"
+                  font-size="14"
+                  font-family="JetBrains Mono, Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="500"
+                >
+                  SRT / RTMP Remote
+                </text>
+
+                <!-- Lines In -->
+                <path
+                  class="flow-line"
+                  d="M274 24 C420 24, 430 68, 580 68"
+                  stroke="#f2294b"
+                  stroke-width="2.5"
+                />
+                <path
+                  class="flow-line"
+                  d="M274 66 C420 66, 430 82, 580 82"
+                  stroke="#9898a6"
+                  stroke-width="2"
+                />
+                <path
+                  class="flow-line"
+                  d="M274 108 C420 108, 430 96, 580 96"
+                  stroke="#9898a6"
+                  stroke-width="2"
+                />
+                <path
+                  class="flow-line"
+                  d="M274 150 C420 150, 430 110, 580 110"
+                  stroke="#9898a6"
+                  stroke-width="2"
+                />
+
+                <!-- Center KAIROS Core -->
+                <rect
+                  x="580"
+                  y="14"
+                  width="490"
+                  height="148"
+                  fill="#2a2a33"
+                  stroke="#f2294b"
+                  stroke-width="2"
+                />
+                <text
+                  x="825"
+                  y="48"
+                  fill="#f2294b"
+                  font-size="13"
+                  font-family="JetBrains Mono, Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="700"
+                  letter-spacing="2"
+                >
+                  PANASONIC KAIROS CORE
+                </text>
+                <text
+                  x="825"
+                  y="86"
+                  fill="#ffffff"
+                  font-size="26"
+                  font-family="Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="700"
+                >
+                  CPU + GPU Processing Engine
+                </text>
+                <text
+                  x="825"
+                  y="118"
+                  fill="#dcdce2"
+                  font-size="16"
+                  font-family="Anuphan, sans-serif"
+                  text-anchor="middle"
+                >
+                  รวมทุกสัญญาณในระบบเดียว • ซ้อนเลเยอร์อิสระ •
+                  ไม่ต้องใช้กล่องแปลงแยก
+                </text>
+                <text
+                  x="825"
+                  y="146"
+                  fill="#f2294b"
+                  font-size="13"
+                  font-family="JetBrains Mono, Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="600"
+                >
+                  MIN. 1-FRAME LATENCY
+                </text>
+
+                <!-- Lines Out -->
+                <path
+                  class="flow-line"
+                  d="M1070 68 C1215 68, 1230 34, 1370 34"
+                  stroke="#f2294b"
+                  stroke-width="2.5"
+                />
+                <path
+                  class="flow-line"
+                  d="M1070 88 C1215 88, 1230 88, 1370 88"
+                  stroke="#b8b8c4"
+                  stroke-width="2"
+                />
+                <path
+                  class="flow-line"
+                  d="M1070 108 C1215 108, 1230 142, 1370 142"
+                  stroke="#b8b8c4"
+                  stroke-width="2"
+                />
+
+                <!-- Outputs -->
+                <rect
+                  x="1370"
+                  y="12"
+                  width="286"
+                  height="44"
+                  fill="#1b1b21"
+                  stroke="#f2294b"
+                />
+                <text
+                  x="1513"
+                  y="39"
+                  fill="#ffffff"
+                  font-size="16"
+                  font-family="Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="600"
+                >
+                  Broadcast TV (16:9 / 4K)
+                </text>
+
+                <rect
+                  x="1370"
+                  y="66"
+                  width="286"
+                  height="44"
+                  fill="#1b1b21"
+                  stroke="#757584"
+                />
+                <text
+                  x="1513"
+                  y="93"
+                  fill="#ffffff"
+                  font-size="16"
+                  font-family="Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="600"
+                >
+                  LED Wall &amp; Signage (32:9)
+                </text>
+
+                <rect
+                  x="1370"
+                  y="120"
+                  width="286"
+                  height="44"
+                  fill="#1b1b21"
+                  stroke="#757584"
+                />
+                <text
+                  x="1513"
+                  y="147"
+                  fill="#ffffff"
+                  font-size="16"
+                  font-family="Anuphan, sans-serif"
+                  text-anchor="middle"
+                  font-weight="600"
+                >
+                  Live Stream / Mobile (9:16)
+                </text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- ============================================================
+             SLIDE 4: CREATIVITY — LAYER WORKFLOW & MULTI-CANVAS
+             ============================================================ -->
+          <section class="slide">
+            <div class="slide-header reveal d1">
+              <div>
+                <div class="eyebrow">03 / ความสร้างสรรค์</div>
+                <h2 class="slide-title">
+                  คิดใหม่แบบ <span class="red">Live-Video Photoshop</span> &amp;
+                  <span class="red">Multi-Canvas</span>
+                </h2>
+              </div>
+              <div class="header-meta">CREATIVE WORKFLOW</div>
+            </div>
+
+            <div class="creative-split">
+              <!-- LEFT: LAYER WORKFLOW -->
+              <div class="creative-box reveal d2">
+                <div class="creative-box-head">
+                  <h3>1. เปลี่ยนตรรกะ M/E เป็น Layer</h3>
+                  <span>KAIROS CREATOR</span>
+                </div>
+
+                <p class="creative-copy">
+                  แทนที่จะต้องจำการกด Bus M/E แบบวิศวกรยุคเก่า KAIROS
+                  ออกแบบให้ทำงานแบบ <strong>Layer &amp; Scene</strong> เหมือน
+                  Photoshop / After Effects แต่ประมวลผลแบบ
+                  <strong>Live Real-time</strong>
+                  ทำให้ครีเอทีฟสร้างฉากซ้อนภาพได้ง่าย เร็ว
+                  และกล้าทดลองไอเดียใหม่มากขึ้น
+                </p>
+
+                <div class="layer-list">
+                  <div class="layer-item featured">
+                    <span class="layer-id">LAYER 04</span>
+                    <span class="layer-title"
+                      >HTML5 Live Score &amp; Lower Third</span
+                    >
+                    <span class="layer-meta">OVERLAY</span>
+                  </div>
+                  <div class="layer-item">
+                    <span class="layer-id">LAYER 03</span>
+                    <span class="layer-title"
+                      >Commentator Picture-in-Picture</span
+                    >
+                    <span class="layer-meta">PiP KEY</span>
+                  </div>
+                  <div class="layer-item">
+                    <span class="layer-id">LAYER 02</span>
+                    <span class="layer-title">Main Stage Camera (ST 2110)</span>
+                    <span class="layer-meta">LIVE 4K</span>
+                  </div>
+                  <div class="layer-item">
+                    <span class="layer-id">LAYER 01</span>
+                    <span class="layer-title"
+                      >Dynamic Motion LED Background</span
+                    >
+                    <span class="layer-meta">CANVAS</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: MULTI-CANVAS SIMULTANEOUS -->
+              <div class="creative-box reveal d3">
+                <div class="creative-box-head">
+                  <h3>2. ส่งออกหลายสัดส่วนพร้อมกัน</h3>
+                  <span>UP TO 12K CANVAS</span>
+                </div>
+
+                <div class="canvas-blueprint">
+                  <div class="bp-screen bp-169 primary">
+                    <div class="bp-top">
+                      <span class="bp-ratio">16:9 &mdash; BROADCAST TV</span>
+                      <span class="bp-live">ON AIR</span>
+                    </div>
+                    <div class="bp-center">
+                      <strong>Main Broadcast Program</strong>
+                      ถ่ายทอดสดหลัก Full HD / 4K
+                    </div>
+                    <div class="bp-bar"></div>
+                  </div>
+
+                  <div class="bp-screen bp-916">
+                    <div class="bp-top">
+                      <span class="bp-ratio">9:16</span>
+                      <span class="bp-live">LIVE</span>
+                    </div>
+                    <div class="bp-center">
+                      <strong>Vertical Mobile</strong>
+                      TikTok / Reels &amp; เสา LED แนวตั้ง
+                    </div>
+                    <div class="bp-bar"></div>
+                  </div>
+
+                  <div class="bp-screen bp-329">
+                    <div class="bp-top">
+                      <span class="bp-ratio"
+                        >32:9 &mdash; ULTRA-WIDE STAGE LED WALL</span
+                      >
+                      <span class="bp-live">SYNCED</span>
+                    </div>
+                    <div class="bp-center">
+                      <strong>Panoramic Stage Canvas (3840&times;1080+)</strong>
+                    </div>
+                    <div class="bp-bar"></div>
+                  </div>
+                </div>
+
+                <p class="canvas-foot">
+                  <strong>เครื่องเดียวจบทุกแพลตฟอร์ม:</strong>
+                  ใช้สัญญาณต้นทางชุดเดียวกัน ผลิตภาพออกทั้งจอทีวี 16:9, จอเวที
+                  32:9 และไลฟ์แนวตั้ง 9:16 พร้อมกันโดยไม่ต้องแยกทีมหรือเพิ่ม
+                  Media Server
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+             SLIDE 5: SUMMARY & OFFICIAL REFERENCES
+             ============================================================ -->
+          <section class="slide">
+            <div class="slide-header reveal d1">
+              <div>
+                <div class="eyebrow">
+                  04 / สรุปภาพรวม &amp; แหล่งข้อมูลอ้างอิง
+                </div>
+                <h2 class="slide-title">
+                  สรุปการวิเคราะห์ <span class="red">Panasonic KAIROS</span>
+                </h2>
+              </div>
+              <div class="header-meta">SUMMARY &amp; SOURCES</div>
+            </div>
+
+            <div class="summary-cols">
+              <article class="sum-col reveal d2">
+                <div class="sum-kicker">
+                  01 &bull; ความใหม่ &amp; ปัญหาที่แก้
+                </div>
+                <h3>ปลดล็อกข้อจำกัด FPGA เดิม</h3>
+                <p>
+                  เปลี่ยนจากฮาร์ดแวร์ตายตัวที่ติดเพดาน M/E และล็อกสัดส่วน 16:9
+                  มาเป็นระบบ
+                  <strong>CPU + GPU Software-Defined</strong>
+                  ที่จบงานหลายกล่องในเครื่องเดียวด้วยความหน่วง 1 Frame
+                </p>
+              </article>
+
+              <article class="sum-col reveal d3">
+                <div class="sum-kicker">02 &bull; เทคโนโลยีหลักที่ใช้</div>
+                <h3>IT/IP ผสานพลังประมวลผล</h3>
+                <p>
+                  ผสาน <strong>CPU + GPU</strong> เข้ากับมาตรฐาน
+                  <strong>SMPTE ST 2110</strong> (พร้อม ST 2022-7) รองรับ Hybrid
+                  I/O (SDI, HDMI, NDI, SRT) ควบคุมผ่าน
+                  <strong>KAIROS Creator</strong> และ Open API
+                </p>
+              </article>
+
+              <article class="sum-col reveal d4">
+                <div class="sum-kicker">03 &bull; ความคิดสร้างสรรค์</div>
+                <h3>Workflow แบบ Layer &amp; Canvas</h3>
+                <p>
+                  พลิกวิธีทำงานจาก M/E Bus เป็น
+                  <strong>Live-Video Photoshop</strong> และ
+                  <strong>Multi-Canvas</strong>
+                  ให้ทีมผลิตถ่ายทอดสดหลายสัดส่วนพร้อมกันได้ง่าย เร็ว
+                  และอิสระกว่าเดิม
+                </p>
+              </article>
+            </div>
+
+            <div class="refs-section reveal d5">
+              <div>
+                <div class="refs-title">
+                  <div>เว็บไซต์แหล่งข้อมูลอ้างอิง (Official Sources)</div>
+                  <span>PANASONIC OFFICIAL DOCUMENTATION</span>
+                </div>
+
+                <div class="refs-grid">
+                  <a
+                    class="ref-link"
+                    href="https://pro-av.panasonic.net/en/products/it_ip_platform/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div>
+                      <div class="ref-org">PANASONIC GLOBAL PRO AV</div>
+                      <div class="ref-name">
+                        KAIROS IT/IP Platform Overview &amp; Architecture
+                      </div>
+                    </div>
+                    <div class="ref-url">
+                      pro-av.panasonic.net/en/products/it_ip_platform/
+                    </div>
+                  </a>
+
+                  <a
+                    class="ref-link"
+                    href="https://connect.na.panasonic.com/products-services/professional-video/kairos-live-production"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div>
+                      <div class="ref-org">PANASONIC CONNECT NORTH AMERICA</div>
+                      <div class="ref-name">
+                        KAIROS Live Video Production Platform
+                      </div>
+                    </div>
+                    <div class="ref-url">
+                      connect.na.panasonic.com/.../kairos-live-production
+                    </div>
+                  </a>
+
+                  <a
+                    class="ref-link"
+                    href="https://eu.connect.panasonic.com/gb/en/itip-centric-video-platform-kairos"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div>
+                      <div class="ref-org">PANASONIC CONNECT EUROPE</div>
+                      <div class="ref-name">
+                        IT/IP-Centric Video Platform KAIROS &amp; Layer GUI
+                      </div>
+                    </div>
+                    <div class="ref-url">
+                      eu.connect.panasonic.com/.../video-platform-kairos
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="refs-note">
+                <span
+                  >ข้อมูลและภาพผลิตภัณฑ์อ้างอิงจากเว็บไซต์ทางการของ Panasonic
+                  Connect / Pro AV</span
+                >
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ULTRA-MINIMAL FOOTER -->
+        <footer class="minimal-footer" aria-hidden="true">
+          <div class="footer-brand">PANASONIC KAIROS</div>
+          <div class="footer-counter">
+            <span class="cur" id="cur-slide">01</span> / 05
+          </div>
+        </footer>
+        <div class="progress-rail" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
